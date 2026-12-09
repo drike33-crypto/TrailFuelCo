@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+
+Host: https://trailfuelco.com
+Sitemap: https://trailfuelco.com/sitemap.xml
