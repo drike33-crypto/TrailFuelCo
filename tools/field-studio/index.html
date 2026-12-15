@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#243d30">
+<meta name="description" content="TrailFuelCo's private production planner for faceless outdoor videos.">
+<title>Field Studio | TrailFuelCo</title>
+<link rel="stylesheet" href="studio.css">
+<script src="studio.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner">
+<a class="brand" href="./" aria-label="TrailFuelCo Field Studio home"><span class="mark" aria-hidden="true"></span><span>TRAILFUEL<span class="orange">CO</span><small>FIELD STUDIO</small></span></a>
+<span class="private">Private workspace</span>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<p class="eyebrow">TRAILFUELCO / VIDEO PRODUCTION</p>
+<h1 id="title">Field Studio</h1>
+<p>Plan, produce, and approve faceless outdoor videos.</p>
+</section>
+<div class="layout">
+<section class="planner" aria-labelledby="queue-title">
+<div class="section-head"><div><h2 id="queue-title">Weekly video queue</h2><p id="summary"></p></div><button id="add" class="primary" type="button">+ New video</button></div>
+<div class="week-strip"><div class="week-nav"><button id="previous" type="button" aria-label="Previous week"><</button><strong id="week"></strong><button id="next" type="button" aria-label="Next week">></button></div>
+<label class="goal">Weekly target <select id="goal"><option value="2">2 videos</option><option value="3">3 videos</option></select></label></div>
+<div class="brief-transfer">
+<button id="load-briefs" type="button">Load repo briefs</button>
+<label class="file-label">Import brief file <input id="import-briefs" type="file" accept=".json,application/json"></label>
+<p id="import-feedback" class="hint" role="status"></p>
+</div>
+<div id="queue"></div>
+</section>
+<aside aria-label="Production controls">
+<section class="panel"><p class="eyebrow">PRODUCTION SETUP</p><h2>Rendering</h2>
+<label for="render">Availability</label><select id="render"><option>Unconfirmed</option><option>Available</option><option>Unavailable</option></select>
+<label for="render-note">Tool &amp; notes</label><textarea id="render-note" rows="2" placeholder="Canva, access, or export issues"></textarea>
+<p class="hint" id="render-feedback" aria-live="polite"></p>
+</section>
+<section class="panel"><p class="eyebrow">APPROVAL WORKFLOW</p><h2>From idea to approved</h2>
+<ol class="stages"><li><b>Idea</b><span>Choose a topic and character.</span></li><li><b>Draft</b><span>Write, storyboard, and render.</span></li><li><b>Review</b><span>Watch the cut and check the advice.</span></li><li><b>Approved</b><span>Record your final sign-off. You publish manually.</span></li></ol>
+</section>
+</aside>
+</div>
+<footer>TRAILFUELCO <span>Plans and approvals are saved in this browser.</span></footer>
+<p id="notice" class="sr-only" role="status"></p>
+</main>
+<dialog id="editor" aria-labelledby="editor-title">
+<form id="video-form">
+<div class="dialog-head"><div><p class="eyebrow" id="editor-week"></p><h2 id="editor-title">Video brief</h2></div><button class="close" id="close" type="button" aria-label="Close video brief">x</button></div>
+<div class="dialog-body">
+<fieldset id="brief"><legend>Plan &amp; produce</legend>
+<div class="fields">
+<label>Video idea<input name="idea" required maxlength="150" placeholder="What will the viewer learn or see?"></label>
+<label>Topic<select name="topic"><option>Camping</option><option>Fishing</option><option>Kayaking</option><option>Gear advice</option></select></label>
+<label>Recurring character<input name="character" placeholder="e.g. TrailFuel Sasquatch"></label>
+<label>Source footage<input name="footage" placeholder="GoPro clips, folder, or asset links"></label>
+<label class="full">45-60 second script<textarea name="script" rows="5" placeholder="Hook, story or tip, and closing line"></textarea><small id="words"></small></label>
+<label class="full">Animation directions<textarea name="animation" rows="3" placeholder="Scene timing, framing, character movement, overlays"></textarea></label>
+<label>Captions<textarea name="captions" rows="3" placeholder="On-screen captions and post caption"></textarea></label>
+<label>Sound<textarea name="sound" rows="3" placeholder="Voiceover, ambient audio, music and rights"></textarea></label>
+<label class="full">Production prompt<textarea name="prompt" rows="3" placeholder="Paste a ready-to-use prompt for your production tool"></textarea></label>
+</div></fieldset>
+<fieldset id="review"><legend>Review the cut</legend>
+<div class="fields">
+<label>Status<select name="status"><option value="idea">Idea</option><option value="draft">Draft</option><option value="review">Review</option><option value="approved" disabled>Approved</option></select></label>
+<label>Final cut location<input name="cut" placeholder="Link, filename, or version you watched"></label>
+<label class="full">Revision notes<textarea name="revisions" rows="3" placeholder="Add timestamps, fixes, or a note about the approved version"></textarea></label>
+</div>
+<h3>Outdoor advice checklist</h3>
+<p class="hint">Confirm each check for the cut you reviewed. Mark a check complete if you verified it does not apply.</p>
+<div id="checks"></div>
+<label class="confirm"><input type="checkbox" name="confirmed"> I watched this cut and give final approval for manual publishing.</label>
+</fieldset>
+<p id="approval" role="status"></p><p id="error" role="alert"></p>
+</div>
+<div class="dialog-actions"><button type="button" id="reopen" hidden>Reopen for review</button><button type="submit" id="save">Save video</button><button type="submit" id="approve" class="primary">Approve final cut</button></div>
+</form>
+</dialog>
+</body>
+</html>
+
